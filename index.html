@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1 class="text-warning">🎓 Flask Academy</h1>
+    <p class="lead">Listado de cursos</p>
+</div>
+
+<div class="card bg-dark border-light">
+    <div class="card-body">
+
+        {% if cursos %}
+        <div class="table-responsive">
+            <table class="table table-dark table-striped table-hover align-middle">
+                <thead class="table-secondary text-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Curso</th>
+                        <th>Instructor</th>
+                        <th>Duración (hrs)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for curso in cursos %}
+                    <tr>
+                        <td>{{ curso.id_curso }}</td>
+                        <td>{{ curso.nombre }}</td>
+                        <td>{{ curso.instructor }}</td>
+                        <td>{{ curso.duracion }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="alert alert-info text-center">
+                No hay cursos registrados.
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
